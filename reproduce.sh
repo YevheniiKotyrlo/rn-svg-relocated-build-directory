@@ -68,6 +68,10 @@ build "${relocated_log}" clean > /dev/null 2>&1 || true
 build "${relocated_log}" -I "${init_native}" "${arguments[@]}"
 moved=$?
 failures="$(grep -E "Task .*FAILED|fatal error: .* file not found|Cannot find source file" "${relocated_log}")"
+# Paths print relative to the reproducer's folder, in either separator.
+here_native="$(native_path "${here}")" || fail_step "naming the reproducer's folder"
+failures="${failures//"${here_native}/"/}"
+failures="${failures//"${here_native//\//\\}\\"/}"
 [[ -z "${failures}" ]] || awk '!seen[$0]++ && shown++ < 8' <<< "${failures}"
 tail -n 3 "${relocated_log}"
 generated=""
