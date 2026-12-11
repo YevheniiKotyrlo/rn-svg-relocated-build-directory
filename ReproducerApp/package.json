@@ -11,10 +11,11 @@
     "test": "jest"
   },
   "dependencies": {
+    "@react-native/new-app-screen": "0.89.0",
     "react": "19.3.0",
     "react-native": "0.89.0",
-    "@react-native/new-app-screen": "0.89.0",
-    "react-native-safe-area-context": "^5.5.2"
+    "react-native-safe-area-context": "^5.5.2",
+    "react-native-svg": "github:software-mansion/react-native-svg#499bf1a54febeeea7b3feaa5d5f22f5557cf7753"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

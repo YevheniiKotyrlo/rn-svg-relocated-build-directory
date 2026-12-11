@@ -1,0 +1,4 @@
+relocated-build/
+relocate-build-directory.gradle
+build-as-it-stands.log
+build-relocated.log
